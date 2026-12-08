@@ -1,0 +1,129 @@
+---
+# Custom connected endpoint types
+# 'switches' - for non-Arista uplinks (routers/switches not managed by AVD)
+# 'servers' - standard host/server endpoints
+connected_endpoints_keys:
+  - key: switches
+    type: switch
+  - key: servers
+    type: server
+
+port_profiles:
+  - profile: PP-DEFAULTS
+    spanning_tree_portfast: edge
+    structured_config:
+      snmp_trap_link_change: false
+  - profile: PP-DATA
+    mode: access
+    vlans: "10"
+    parent_profile: PP-DEFAULTS
+  - profile: PP-VOICE
+    mode: access
+    vlans: "20"
+    parent_profile: PP-DEFAULTS
+  - profile: PP-GUEST
+    mode: access
+    vlans: "30"
+    parent_profile: PP-DEFAULTS
+  - profile: PP-QUARANTINE
+    mode: access
+    vlans: "999"
+    description: "Staging Quarantine"
+    parent_profile: PP-DEFAULTS
+  - profile: PP-TRUNK
+    mode: trunk
+    vlans: "10,20,30"
+  - profile: PP-CAMPUS
+    mode: trunk
+    vlans: "10,20,30"
+    native_vlan: 10
+    parent_profile: PP-DEFAULTS
+    spanning_tree_bpduguard: enabled
+    storm_control:
+      all:
+        level: 10
+    dot1x:
+      port_control: auto
+      host_mode:
+        mode: multi-host
+      mac_based_authentication:
+        enabled: true
+      authentication_failure:
+        action: allow
+        allow_vlan: 30
+      timeout:
+        reauth_period: server
+      reauthorization_request_limit: 3
+  - profile: UplinkProfile
+    vlans: "10,20,30"
+    mode: trunk
+    port_channel:
+      description: "Uplink to External Router"
+      mode: active
+
+# Non-Arista uplinks defined as connected endpoints using the 'switches' key
+switches:
+  - name: EXTERNAL-UPLINK
+    adapters:
+      - switches: [S1-LEAF1, S1-LEAF1]
+        switch_ports: [Ethernet7, Ethernet8]
+        endpoint_ports: [EXT-RTR1-Eth1/1, EXT-RTR2-Eth1/1]
+        profile: UplinkProfile
+        port_channel:
+          channel_id: 101
+
+# Bulk assignment of unallocated ports to quarantine vlan
+# Keep these ranges non-overlapping with individually defined server ports
+network_ports:
+  - switches:
+      - S1-LEAF1
+    switch_ports:
+      - Ethernet10-24
+    profile: PP-QUARANTINE
+  - switches:
+      - S1-LEAF2
+    switch_ports:
+      - Ethernet10-24
+    profile: PP-QUARANTINE
+  - switches:
+      - S1-LEAF3
+    switch_ports:
+      - Ethernet10-24
+    profile: PP-QUARANTINE
+
+servers:
+  - name: S1-HOST1
+    rack: IDF1
+    adapters:
+      - endpoint_ports: [Eth1, Eth2]
+        switch_ports: [Ethernet15, Ethernet15]
+        switches: [S1-LEAF1, S1-LEAF2]
+        profile: PP-DATA
+        port_channel:
+          mode: active
+  - name: S1-HOST2
+    rack: IDF2
+    adapters:
+      - endpoint_ports: [Eth1, Eth2]
+        switch_ports: [Ethernet4, Ethernet4]
+        switches: [S1-LEAF3, S1-LEAF4]
+        profile: PP-DATA
+        port_channel:
+          mode: active
+  # Named server with manual description override
+  - name: S1-PRINT-SERVER
+    adapters:
+      - endpoint_ports: [Eth1]
+        switches: [S1-LEAF3]
+        switch_ports: [Ethernet5]
+        profile: PP-DATA
+        description: "IDF2 Print Server"
+  # Unique-name hack: use switch-port as the name when only partial interface
+  # descriptions exist, with static description override instead of auto-naming
+  - name: S1-LEAF4-Eth5
+    adapters:
+      - endpoint_ports: [xx]
+        switches: [S1-LEAF4]
+        switch_ports: [Ethernet5]
+        profile: PP-VOICE
+        description: "phone-lobby-1"

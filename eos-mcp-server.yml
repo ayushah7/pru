@@ -1,0 +1,8 @@
+version: 1
+inventory: ./inventory.yml
+readTimeoutMs: 10000
+overallOperationTimeoutMs: 30000
+defaultConnection:
+  ansibleUser: cvpadmin
+  mcpPasswordEnv: EOS_MCP_PASSWORD
+  mcpValidateCerts: false

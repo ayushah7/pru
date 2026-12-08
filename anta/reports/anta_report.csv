@@ -1,0 +1,197 @@
+Device,Test Name,Test Status,Message(s),Test description,Test category
+S1-LEAF1,VerifyInterfacesStatus,failure,"Interface: Port-Channel4 - Status mismatch - Expected: up/up, Actual: down/lowerLayerDown",Verifies the operational states of specified interfaces to ensure they match expected configurations.,Interfaces
+S1-LEAF1,VerifyPortChannels,failure,"Interface: Port-Channel4 - Inactive port(s) - Ethernet4, PeerEthernet4",Verifies there are no inactive ports in port channels.,Interfaces
+S1-LEAF1,VerifyMlagInterfaces,failure,MLAG status is not ok - Inactive Ports: 1 Partial Active Ports: 0,Verifies there are no inactive or active-partial MLAG ports.,MLAG
+S1-LEAF1,VerifyNTP,failure,NTP status mismatch - Expected: synchronised Actual: unsynchronised,Verifies if NTP is synchronised.,System
+S1-LEAF2,VerifyInterfacesStatus,failure,"Interface: Port-Channel4 - Status mismatch - Expected: up/up, Actual: down/lowerLayerDown",Verifies the operational states of specified interfaces to ensure they match expected configurations.,Interfaces
+S1-LEAF2,VerifyPortChannels,failure,"Interface: Port-Channel4 - Inactive port(s) - Ethernet4, PeerEthernet4",Verifies there are no inactive ports in port channels.,Interfaces
+S1-LEAF2,VerifyMlagInterfaces,failure,MLAG status is not ok - Inactive Ports: 1 Partial Active Ports: 0,Verifies there are no inactive or active-partial MLAG ports.,MLAG
+S1-LEAF2,VerifyNTP,failure,NTP status mismatch - Expected: synchronised Actual: unsynchronised,Verifies if NTP is synchronised.,System
+S1-LEAF3,VerifyInterfacesStatus,failure,"Interface: Port-Channel4 - Status mismatch - Expected: up/up, Actual: down/lowerLayerDown",Verifies the operational states of specified interfaces to ensure they match expected configurations.,Interfaces
+S1-LEAF3,VerifyPortChannels,failure,"Interface: Port-Channel4 - Inactive port(s) - Ethernet4, PeerEthernet4",Verifies there are no inactive ports in port channels.,Interfaces
+S1-LEAF3,VerifyMlagInterfaces,failure,MLAG status is not ok - Inactive Ports: 1 Partial Active Ports: 0,Verifies there are no inactive or active-partial MLAG ports.,MLAG
+S1-LEAF3,VerifyNTP,failure,NTP status mismatch - Expected: synchronised Actual: unsynchronised,Verifies if NTP is synchronised.,System
+S1-LEAF4,VerifyInterfacesStatus,failure,"Interface: Port-Channel4 - Status mismatch - Expected: up/up, Actual: down/lowerLayerDown",Verifies the operational states of specified interfaces to ensure they match expected configurations.,Interfaces
+S1-LEAF4,VerifyPortChannels,failure,"Interface: Port-Channel4 - Inactive port(s) - Ethernet4, PeerEthernet4",Verifies there are no inactive ports in port channels.,Interfaces
+S1-LEAF4,VerifyMlagInterfaces,failure,MLAG status is not ok - Inactive Ports: 1 Partial Active Ports: 0,Verifies there are no inactive or active-partial MLAG ports.,MLAG
+S1-LEAF4,VerifyNTP,failure,NTP status mismatch - Expected: synchronised Actual: unsynchronised,Verifies if NTP is synchronised.,System
+S1-LEAF5,VerifyNTP,failure,NTP status mismatch - Expected: synchronised Actual: unsynchronised,Verifies if NTP is synchronised.,System
+S1-LEAF6,VerifyNTP,failure,NTP status mismatch - Expected: synchronised Actual: unsynchronised,Verifies if NTP is synchronised.,System
+S1-LEAF7,VerifyNTP,failure,NTP status mismatch - Expected: synchronised Actual: unsynchronised,Verifies if NTP is synchronised.,System
+S1-LEAF8,VerifyNTP,failure,NTP status mismatch - Expected: synchronised Actual: unsynchronised,Verifies if NTP is synchronised.,System
+S1-SPLINE1,VerifyNTP,failure,NTP status mismatch - Expected: synchronised Actual: unsynchronised,Verifies if NTP is synchronised.,System
+S1-SPLINE2,VerifyNTP,failure,NTP status mismatch - Expected: synchronised Actual: unsynchronised,Verifies if NTP is synchronised.,System
+S1-LEAF1,VerifyRunningConfigDiffs,success,,Verifies there is no difference between the running-config and the startup-config.,Configuration
+S1-LEAF1,VerifyZeroTouch,success,,Verifies ZeroTouch is disabled.,Configuration
+S1-LEAF1,VerifyLLDPNeighbors,success,,Verifies the connection status of the specified LLDP (Link Layer Discovery Protocol) neighbors.,Connectivity
+S1-LEAF1,VerifyIllegalLACP,success,,Verifies there are no illegal LACP packets in port channels.,Interfaces
+S1-LEAF1,VerifyInterfaceErrDisabled,success,,Verifies there are no interfaces in the errdisabled state.,Interfaces
+S1-LEAF1,VerifyInterfaceErrors,success,,Verifies that the interfaces error counters are equal to zero.,Interfaces
+S1-LEAF1,VerifyInterfaceUtilization,success,,Verifies that the utilization of interfaces is below a certain threshold.,Interfaces
+S1-LEAF1,VerifyMlagStatus,success,,Verifies the health status of the MLAG configuration.,MLAG
+S1-LEAF1,VerifyRoutingProtocolModel,success,,Verifies the configured routing protocol model.,Routing
+S1-LEAF1,VerifySTPCounters,success,,Verifies there is no errors in STP BPDU packets.,STP
+S1-LEAF1,VerifyAgentLogs,success,,Verifies there are no agent crash reports.,System
+S1-LEAF1,VerifyCoredump,success,,Verifies there are no core dump files.,System
+S1-LEAF1,VerifyFileSystemUtilization,success,,Verifies that no partition is utilizing more than 75% of its disk space.,System
+S1-LEAF1,VerifyMaintenance,success,,Verifies that the device is not currently under or entering maintenance.,System
+S1-LEAF1,VerifyMemoryUtilization,success,,Verifies whether the memory utilization is below 75%.,System
+S1-LEAF1,VerifyReloadCause,success,,Verifies the last reload cause of the device.,System
+S1-LEAF2,VerifyRunningConfigDiffs,success,,Verifies there is no difference between the running-config and the startup-config.,Configuration
+S1-LEAF2,VerifyZeroTouch,success,,Verifies ZeroTouch is disabled.,Configuration
+S1-LEAF2,VerifyLLDPNeighbors,success,,Verifies the connection status of the specified LLDP (Link Layer Discovery Protocol) neighbors.,Connectivity
+S1-LEAF2,VerifyIllegalLACP,success,,Verifies there are no illegal LACP packets in port channels.,Interfaces
+S1-LEAF2,VerifyInterfaceErrDisabled,success,,Verifies there are no interfaces in the errdisabled state.,Interfaces
+S1-LEAF2,VerifyInterfaceErrors,success,,Verifies that the interfaces error counters are equal to zero.,Interfaces
+S1-LEAF2,VerifyInterfaceUtilization,success,,Verifies that the utilization of interfaces is below a certain threshold.,Interfaces
+S1-LEAF2,VerifyMlagStatus,success,,Verifies the health status of the MLAG configuration.,MLAG
+S1-LEAF2,VerifyRoutingProtocolModel,success,,Verifies the configured routing protocol model.,Routing
+S1-LEAF2,VerifySTPCounters,success,,Verifies there is no errors in STP BPDU packets.,STP
+S1-LEAF2,VerifyAgentLogs,success,,Verifies there are no agent crash reports.,System
+S1-LEAF2,VerifyCoredump,success,,Verifies there are no core dump files.,System
+S1-LEAF2,VerifyFileSystemUtilization,success,,Verifies that no partition is utilizing more than 75% of its disk space.,System
+S1-LEAF2,VerifyMaintenance,success,,Verifies that the device is not currently under or entering maintenance.,System
+S1-LEAF2,VerifyMemoryUtilization,success,,Verifies whether the memory utilization is below 75%.,System
+S1-LEAF2,VerifyReloadCause,success,,Verifies the last reload cause of the device.,System
+S1-LEAF3,VerifyRunningConfigDiffs,success,,Verifies there is no difference between the running-config and the startup-config.,Configuration
+S1-LEAF3,VerifyZeroTouch,success,,Verifies ZeroTouch is disabled.,Configuration
+S1-LEAF3,VerifyLLDPNeighbors,success,,Verifies the connection status of the specified LLDP (Link Layer Discovery Protocol) neighbors.,Connectivity
+S1-LEAF3,VerifyIllegalLACP,success,,Verifies there are no illegal LACP packets in port channels.,Interfaces
+S1-LEAF3,VerifyInterfaceErrDisabled,success,,Verifies there are no interfaces in the errdisabled state.,Interfaces
+S1-LEAF3,VerifyInterfaceErrors,success,,Verifies that the interfaces error counters are equal to zero.,Interfaces
+S1-LEAF3,VerifyInterfaceUtilization,success,,Verifies that the utilization of interfaces is below a certain threshold.,Interfaces
+S1-LEAF3,VerifyMlagStatus,success,,Verifies the health status of the MLAG configuration.,MLAG
+S1-LEAF3,VerifyRoutingProtocolModel,success,,Verifies the configured routing protocol model.,Routing
+S1-LEAF3,VerifySTPCounters,success,,Verifies there is no errors in STP BPDU packets.,STP
+S1-LEAF3,VerifyAgentLogs,success,,Verifies there are no agent crash reports.,System
+S1-LEAF3,VerifyCoredump,success,,Verifies there are no core dump files.,System
+S1-LEAF3,VerifyFileSystemUtilization,success,,Verifies that no partition is utilizing more than 75% of its disk space.,System
+S1-LEAF3,VerifyMaintenance,success,,Verifies that the device is not currently under or entering maintenance.,System
+S1-LEAF3,VerifyMemoryUtilization,success,,Verifies whether the memory utilization is below 75%.,System
+S1-LEAF3,VerifyReloadCause,success,,Verifies the last reload cause of the device.,System
+S1-LEAF4,VerifyRunningConfigDiffs,success,,Verifies there is no difference between the running-config and the startup-config.,Configuration
+S1-LEAF4,VerifyZeroTouch,success,,Verifies ZeroTouch is disabled.,Configuration
+S1-LEAF4,VerifyLLDPNeighbors,success,,Verifies the connection status of the specified LLDP (Link Layer Discovery Protocol) neighbors.,Connectivity
+S1-LEAF4,VerifyIllegalLACP,success,,Verifies there are no illegal LACP packets in port channels.,Interfaces
+S1-LEAF4,VerifyInterfaceErrDisabled,success,,Verifies there are no interfaces in the errdisabled state.,Interfaces
+S1-LEAF4,VerifyInterfaceErrors,success,,Verifies that the interfaces error counters are equal to zero.,Interfaces
+S1-LEAF4,VerifyInterfaceUtilization,success,,Verifies that the utilization of interfaces is below a certain threshold.,Interfaces
+S1-LEAF4,VerifyMlagStatus,success,,Verifies the health status of the MLAG configuration.,MLAG
+S1-LEAF4,VerifyRoutingProtocolModel,success,,Verifies the configured routing protocol model.,Routing
+S1-LEAF4,VerifySTPCounters,success,,Verifies there is no errors in STP BPDU packets.,STP
+S1-LEAF4,VerifyAgentLogs,success,,Verifies there are no agent crash reports.,System
+S1-LEAF4,VerifyCoredump,success,,Verifies there are no core dump files.,System
+S1-LEAF4,VerifyFileSystemUtilization,success,,Verifies that no partition is utilizing more than 75% of its disk space.,System
+S1-LEAF4,VerifyMaintenance,success,,Verifies that the device is not currently under or entering maintenance.,System
+S1-LEAF4,VerifyMemoryUtilization,success,,Verifies whether the memory utilization is below 75%.,System
+S1-LEAF4,VerifyReloadCause,success,,Verifies the last reload cause of the device.,System
+S1-LEAF5,VerifyRunningConfigDiffs,success,,Verifies there is no difference between the running-config and the startup-config.,Configuration
+S1-LEAF5,VerifyZeroTouch,success,,Verifies ZeroTouch is disabled.,Configuration
+S1-LEAF5,VerifyLLDPNeighbors,success,,Verifies the connection status of the specified LLDP (Link Layer Discovery Protocol) neighbors.,Connectivity
+S1-LEAF5,VerifyIllegalLACP,success,,Verifies there are no illegal LACP packets in port channels.,Interfaces
+S1-LEAF5,VerifyInterfaceErrDisabled,success,,Verifies there are no interfaces in the errdisabled state.,Interfaces
+S1-LEAF5,VerifyInterfaceErrors,success,,Verifies that the interfaces error counters are equal to zero.,Interfaces
+S1-LEAF5,VerifyInterfaceUtilization,success,,Verifies that the utilization of interfaces is below a certain threshold.,Interfaces
+S1-LEAF5,VerifyInterfacesStatus,success,,Verifies the operational states of specified interfaces to ensure they match expected configurations.,Interfaces
+S1-LEAF5,VerifyPortChannels,success,,Verifies there are no inactive ports in port channels.,Interfaces
+S1-LEAF5,VerifyMlagInterfaces,success,,Verifies there are no inactive or active-partial MLAG ports.,MLAG
+S1-LEAF5,VerifyMlagStatus,success,,Verifies the health status of the MLAG configuration.,MLAG
+S1-LEAF5,VerifyRoutingProtocolModel,success,,Verifies the configured routing protocol model.,Routing
+S1-LEAF5,VerifySTPCounters,success,,Verifies there is no errors in STP BPDU packets.,STP
+S1-LEAF5,VerifyAgentLogs,success,,Verifies there are no agent crash reports.,System
+S1-LEAF5,VerifyCoredump,success,,Verifies there are no core dump files.,System
+S1-LEAF5,VerifyFileSystemUtilization,success,,Verifies that no partition is utilizing more than 75% of its disk space.,System
+S1-LEAF5,VerifyMaintenance,success,,Verifies that the device is not currently under or entering maintenance.,System
+S1-LEAF5,VerifyMemoryUtilization,success,,Verifies whether the memory utilization is below 75%.,System
+S1-LEAF5,VerifyReloadCause,success,,Verifies the last reload cause of the device.,System
+S1-LEAF6,VerifyRunningConfigDiffs,success,,Verifies there is no difference between the running-config and the startup-config.,Configuration
+S1-LEAF6,VerifyZeroTouch,success,,Verifies ZeroTouch is disabled.,Configuration
+S1-LEAF6,VerifyLLDPNeighbors,success,,Verifies the connection status of the specified LLDP (Link Layer Discovery Protocol) neighbors.,Connectivity
+S1-LEAF6,VerifyIllegalLACP,success,,Verifies there are no illegal LACP packets in port channels.,Interfaces
+S1-LEAF6,VerifyInterfaceErrDisabled,success,,Verifies there are no interfaces in the errdisabled state.,Interfaces
+S1-LEAF6,VerifyInterfaceErrors,success,,Verifies that the interfaces error counters are equal to zero.,Interfaces
+S1-LEAF6,VerifyInterfaceUtilization,success,,Verifies that the utilization of interfaces is below a certain threshold.,Interfaces
+S1-LEAF6,VerifyInterfacesStatus,success,,Verifies the operational states of specified interfaces to ensure they match expected configurations.,Interfaces
+S1-LEAF6,VerifyPortChannels,success,,Verifies there are no inactive ports in port channels.,Interfaces
+S1-LEAF6,VerifyMlagInterfaces,success,,Verifies there are no inactive or active-partial MLAG ports.,MLAG
+S1-LEAF6,VerifyMlagStatus,success,,Verifies the health status of the MLAG configuration.,MLAG
+S1-LEAF6,VerifyRoutingProtocolModel,success,,Verifies the configured routing protocol model.,Routing
+S1-LEAF6,VerifySTPCounters,success,,Verifies there is no errors in STP BPDU packets.,STP
+S1-LEAF6,VerifyAgentLogs,success,,Verifies there are no agent crash reports.,System
+S1-LEAF6,VerifyCoredump,success,,Verifies there are no core dump files.,System
+S1-LEAF6,VerifyFileSystemUtilization,success,,Verifies that no partition is utilizing more than 75% of its disk space.,System
+S1-LEAF6,VerifyMaintenance,success,,Verifies that the device is not currently under or entering maintenance.,System
+S1-LEAF6,VerifyMemoryUtilization,success,,Verifies whether the memory utilization is below 75%.,System
+S1-LEAF6,VerifyReloadCause,success,,Verifies the last reload cause of the device.,System
+S1-LEAF7,VerifyRunningConfigDiffs,success,,Verifies there is no difference between the running-config and the startup-config.,Configuration
+S1-LEAF7,VerifyZeroTouch,success,,Verifies ZeroTouch is disabled.,Configuration
+S1-LEAF7,VerifyLLDPNeighbors,success,,Verifies the connection status of the specified LLDP (Link Layer Discovery Protocol) neighbors.,Connectivity
+S1-LEAF7,VerifyIllegalLACP,success,,Verifies there are no illegal LACP packets in port channels.,Interfaces
+S1-LEAF7,VerifyInterfaceErrDisabled,success,,Verifies there are no interfaces in the errdisabled state.,Interfaces
+S1-LEAF7,VerifyInterfaceErrors,success,,Verifies that the interfaces error counters are equal to zero.,Interfaces
+S1-LEAF7,VerifyInterfaceUtilization,success,,Verifies that the utilization of interfaces is below a certain threshold.,Interfaces
+S1-LEAF7,VerifyInterfacesStatus,success,,Verifies the operational states of specified interfaces to ensure they match expected configurations.,Interfaces
+S1-LEAF7,VerifyPortChannels,success,,Verifies there are no inactive ports in port channels.,Interfaces
+S1-LEAF7,VerifyRoutingProtocolModel,success,,Verifies the configured routing protocol model.,Routing
+S1-LEAF7,VerifySTPCounters,success,,Verifies there is no errors in STP BPDU packets.,STP
+S1-LEAF7,VerifyAgentLogs,success,,Verifies there are no agent crash reports.,System
+S1-LEAF7,VerifyCoredump,success,,Verifies there are no core dump files.,System
+S1-LEAF7,VerifyFileSystemUtilization,success,,Verifies that no partition is utilizing more than 75% of its disk space.,System
+S1-LEAF7,VerifyMaintenance,success,,Verifies that the device is not currently under or entering maintenance.,System
+S1-LEAF7,VerifyMemoryUtilization,success,,Verifies whether the memory utilization is below 75%.,System
+S1-LEAF7,VerifyReloadCause,success,,Verifies the last reload cause of the device.,System
+S1-LEAF8,VerifyRunningConfigDiffs,success,,Verifies there is no difference between the running-config and the startup-config.,Configuration
+S1-LEAF8,VerifyZeroTouch,success,,Verifies ZeroTouch is disabled.,Configuration
+S1-LEAF8,VerifyLLDPNeighbors,success,,Verifies the connection status of the specified LLDP (Link Layer Discovery Protocol) neighbors.,Connectivity
+S1-LEAF8,VerifyIllegalLACP,success,,Verifies there are no illegal LACP packets in port channels.,Interfaces
+S1-LEAF8,VerifyInterfaceErrDisabled,success,,Verifies there are no interfaces in the errdisabled state.,Interfaces
+S1-LEAF8,VerifyInterfaceErrors,success,,Verifies that the interfaces error counters are equal to zero.,Interfaces
+S1-LEAF8,VerifyInterfaceUtilization,success,,Verifies that the utilization of interfaces is below a certain threshold.,Interfaces
+S1-LEAF8,VerifyInterfacesStatus,success,,Verifies the operational states of specified interfaces to ensure they match expected configurations.,Interfaces
+S1-LEAF8,VerifyPortChannels,success,,Verifies there are no inactive ports in port channels.,Interfaces
+S1-LEAF8,VerifyRoutingProtocolModel,success,,Verifies the configured routing protocol model.,Routing
+S1-LEAF8,VerifySTPCounters,success,,Verifies there is no errors in STP BPDU packets.,STP
+S1-LEAF8,VerifyAgentLogs,success,,Verifies there are no agent crash reports.,System
+S1-LEAF8,VerifyCoredump,success,,Verifies there are no core dump files.,System
+S1-LEAF8,VerifyFileSystemUtilization,success,,Verifies that no partition is utilizing more than 75% of its disk space.,System
+S1-LEAF8,VerifyMaintenance,success,,Verifies that the device is not currently under or entering maintenance.,System
+S1-LEAF8,VerifyMemoryUtilization,success,,Verifies whether the memory utilization is below 75%.,System
+S1-LEAF8,VerifyReloadCause,success,,Verifies the last reload cause of the device.,System
+S1-SPLINE1,VerifyRunningConfigDiffs,success,,Verifies there is no difference between the running-config and the startup-config.,Configuration
+S1-SPLINE1,VerifyZeroTouch,success,,Verifies ZeroTouch is disabled.,Configuration
+S1-SPLINE1,VerifyLLDPNeighbors,success,,Verifies the connection status of the specified LLDP (Link Layer Discovery Protocol) neighbors.,Connectivity
+S1-SPLINE1,VerifyIllegalLACP,success,,Verifies there are no illegal LACP packets in port channels.,Interfaces
+S1-SPLINE1,VerifyInterfaceErrDisabled,success,,Verifies there are no interfaces in the errdisabled state.,Interfaces
+S1-SPLINE1,VerifyInterfaceErrors,success,,Verifies that the interfaces error counters are equal to zero.,Interfaces
+S1-SPLINE1,VerifyInterfaceUtilization,success,,Verifies that the utilization of interfaces is below a certain threshold.,Interfaces
+S1-SPLINE1,VerifyInterfacesStatus,success,,Verifies the operational states of specified interfaces to ensure they match expected configurations.,Interfaces
+S1-SPLINE1,VerifyPortChannels,success,,Verifies there are no inactive ports in port channels.,Interfaces
+S1-SPLINE1,VerifyMlagInterfaces,success,,Verifies there are no inactive or active-partial MLAG ports.,MLAG
+S1-SPLINE1,VerifyMlagStatus,success,,Verifies the health status of the MLAG configuration.,MLAG
+S1-SPLINE1,VerifyRoutingProtocolModel,success,,Verifies the configured routing protocol model.,Routing
+S1-SPLINE1,VerifySTPCounters,success,,Verifies there is no errors in STP BPDU packets.,STP
+S1-SPLINE1,VerifyAgentLogs,success,,Verifies there are no agent crash reports.,System
+S1-SPLINE1,VerifyCoredump,success,,Verifies there are no core dump files.,System
+S1-SPLINE1,VerifyFileSystemUtilization,success,,Verifies that no partition is utilizing more than 75% of its disk space.,System
+S1-SPLINE1,VerifyMaintenance,success,,Verifies that the device is not currently under or entering maintenance.,System
+S1-SPLINE1,VerifyMemoryUtilization,success,,Verifies whether the memory utilization is below 75%.,System
+S1-SPLINE1,VerifyReloadCause,success,,Verifies the last reload cause of the device.,System
+S1-SPLINE2,VerifyRunningConfigDiffs,success,,Verifies there is no difference between the running-config and the startup-config.,Configuration
+S1-SPLINE2,VerifyZeroTouch,success,,Verifies ZeroTouch is disabled.,Configuration
+S1-SPLINE2,VerifyLLDPNeighbors,success,,Verifies the connection status of the specified LLDP (Link Layer Discovery Protocol) neighbors.,Connectivity
+S1-SPLINE2,VerifyIllegalLACP,success,,Verifies there are no illegal LACP packets in port channels.,Interfaces
+S1-SPLINE2,VerifyInterfaceErrDisabled,success,,Verifies there are no interfaces in the errdisabled state.,Interfaces
+S1-SPLINE2,VerifyInterfaceErrors,success,,Verifies that the interfaces error counters are equal to zero.,Interfaces
+S1-SPLINE2,VerifyInterfaceUtilization,success,,Verifies that the utilization of interfaces is below a certain threshold.,Interfaces
+S1-SPLINE2,VerifyInterfacesStatus,success,,Verifies the operational states of specified interfaces to ensure they match expected configurations.,Interfaces
+S1-SPLINE2,VerifyPortChannels,success,,Verifies there are no inactive ports in port channels.,Interfaces
+S1-SPLINE2,VerifyMlagInterfaces,success,,Verifies there are no inactive or active-partial MLAG ports.,MLAG
+S1-SPLINE2,VerifyMlagStatus,success,,Verifies the health status of the MLAG configuration.,MLAG
+S1-SPLINE2,VerifyRoutingProtocolModel,success,,Verifies the configured routing protocol model.,Routing
+S1-SPLINE2,VerifySTPCounters,success,,Verifies there is no errors in STP BPDU packets.,STP
+S1-SPLINE2,VerifyAgentLogs,success,,Verifies there are no agent crash reports.,System
+S1-SPLINE2,VerifyCoredump,success,,Verifies there are no core dump files.,System
+S1-SPLINE2,VerifyFileSystemUtilization,success,,Verifies that no partition is utilizing more than 75% of its disk space.,System
+S1-SPLINE2,VerifyMaintenance,success,,Verifies that the device is not currently under or entering maintenance.,System
+S1-SPLINE2,VerifyMemoryUtilization,success,,Verifies whether the memory utilization is below 75%.,System
+S1-SPLINE2,VerifyReloadCause,success,,Verifies the last reload cause of the device.,System

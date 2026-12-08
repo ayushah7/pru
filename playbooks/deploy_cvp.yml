@@ -1,0 +1,30 @@
+---
+- name: Deploy Site 1 Configs via CVP
+  hosts: SITE1_FABRIC
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Deploy configurations and tags to CloudVision
+      ansible.builtin.import_role:
+        name: arista.avd.cv_deploy
+      vars:
+        cv_server: 10.18.138.139
+        cv_token: "{{ lookup('file', playbook_dir ~ '/token.tok') }}"
+        cv_submit_workspace: false
+        cv_run_change_control: false
+        cv_verify_certs: false
+
+- name: Deploy Site 2 Configs via CVP
+  hosts: SITE2_FABRIC
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Deploy configurations and tags to CloudVision
+      ansible.builtin.import_role:
+        name: arista.avd.cv_deploy
+      vars:
+        cv_server: 10.18.138.139
+        cv_token: "{{ lookup('file', playbook_dir ~ '/token.tok') }}"
+        cv_submit_workspace: false
+        cv_run_change_control: false
+        cv_verify_certs: false

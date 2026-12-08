@@ -1,0 +1,67 @@
+---
+anta_inventory:
+  hosts:
+    # SITE 1 - Spines
+    - host: 10.18.167.128
+      name: S1-SPLINE1
+      tags: ["site1", "spine"]
+    - host: 10.18.170.89
+      name: S1-SPLINE2
+      tags: ["site1", "spine"]
+    # SITE 1 - Leafs
+    - host: 10.18.170.101
+      name: S1-LEAF1
+      tags: ["site1", "leaf"]
+    - host: 10.18.170.109
+      name: S1-LEAF2
+      tags: ["site1", "leaf"]
+    - host: 10.18.170.90
+      name: S1-LEAF3
+      tags: ["site1", "leaf"]
+    - host: 10.18.170.32
+      name: S1-LEAF4
+      tags: ["site1", "leaf"]
+    - host: 10.18.170.67
+      name: S1-LEAF5
+      tags: ["site1", "leaf"]
+    - host: 10.18.170.96
+      name: S1-LEAF6
+      tags: ["site1", "leaf"]
+    - host: 10.18.144.74
+      name: S1-LEAF7
+      tags: ["site1", "leaf"]
+    - host: 10.18.170.100
+      name: S1-LEAF8
+      tags: ["site1", "leaf"]
+    # SITE 2 - Spines
+    - host: 10.18.170.64
+      name: S2-SPLINE1
+      tags: ["site2", "spine"]
+    - host: 10.18.170.46
+      name: S2-SPLINE2
+      tags: ["site2", "spine"]
+    # SITE 2 - Leafs
+    - host: 10.18.144.240
+      name: S2-LEAF1
+      tags: ["site2", "leaf"]
+    - host: 10.18.153.242
+      name: S2-LEAF2
+      tags: ["site2", "leaf"]
+    - host: 10.18.170.84
+      name: S2-LEAF3
+      tags: ["site2", "leaf"]
+    - host: 10.18.170.103
+      name: S2-LEAF4
+      tags: ["site2", "leaf"]
+    - host: 10.18.170.40
+      name: S2-LEAF5
+      tags: ["site2", "leaf"]
+    - host: 10.18.170.73
+      name: S2-LEAF6
+      tags: ["site2", "leaf"]
+    - host: 10.18.144.238
+      name: S2-LEAF7
+      tags: ["site2", "leaf"]
+    - host: 10.18.153.241
+      name: S2-LEAF8
+      tags: ["site2", "leaf"]

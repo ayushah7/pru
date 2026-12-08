@@ -1,0 +1,11 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+        files: group_vars/
+      - id: end-of-file-fixer
+        exclude_types: [svg, json]
+        files: group_vars/
+      - id: check-yaml
+        files: group_vars/

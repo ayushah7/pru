@@ -1,0 +1,12 @@
+{
+  "arista-avd-yaml.defaultSchemaName": "avd_design",
+  "arista-avd-yaml.pyavdInterpreterPath": "/Users/ayushshah/avd-venv/bin/python3.12",
+  "arista-avd-yaml.schemaAssociations": {
+    "**/intended/structured_configs/*.yml": "eos_config",
+    "**/intended/structured_configs/*.yaml": "eos_config"
+  },
+  "files.associations": {
+    "*.yml": "avd-yaml",
+    "*.yaml": "avd-yaml"
+  }
+}

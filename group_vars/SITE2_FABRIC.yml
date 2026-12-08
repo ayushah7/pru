@@ -1,0 +1,117 @@
+---
+fabric_name: SITE2_FABRIC
+
+# Default interface assignments by node type
+default_interfaces:
+  - types: [l3spine]
+    platforms: [vEOS-lab]
+    downlink_interfaces: [Ethernet2-8]
+  - types: [leaf]
+    platforms: [vEOS-lab]
+    uplink_interfaces: [Ethernet2, Ethernet3]
+    mlag_interfaces: [Ethernet1, Ethernet6]
+    downlink_interfaces: [Ethernet4-5]
+
+# L3 Spine Switches
+l3spine:
+  defaults:
+    platform: vEOS-lab
+    spanning_tree_mode: mstp
+    spanning_tree_priority: 4096
+    loopback_ipv4_pool: 10.2.252.0/24
+    mlag_peer_ipv4_pool: 192.168.2.0/24
+    mlag_peer_l3_ipv4_pool: 10.2.253.0/24
+    mlag_interfaces: [Ethernet1, Ethernet6]
+    virtual_router_mac_address: 00:1c:73:00:02:01
+    bgp_as: "65102"
+    bgp_defaults:
+      - timers bgp 5 15
+      - neighbor default send-community
+  node_groups:
+    - group: SITE2_SPINE_GROUP
+      nodes:
+        - name: S2-SPLINE1
+          id: 1
+          mgmt_ip: 192.168.0.20/24
+        - name: S2-SPLINE2
+          id: 2
+          mgmt_ip: 192.168.0.21/24
+
+# Leaf Switches
+leaf:
+  defaults:
+    platform: vEOS-lab
+    spanning_tree_mode: mstp
+    spanning_tree_priority: 16384
+    uplink_switches: [S2-SPLINE1, S2-SPLINE2]
+    uplink_interfaces: [Ethernet2, Ethernet3]
+    mlag_interfaces: [Ethernet1, Ethernet6]
+    mlag_peer_ipv4_pool: 192.168.3.0/24
+  node_groups:
+    # ---- IDF1: S2-LEAF1/2 MLAG pair ----
+    - group: SITE2_IDF1
+      mlag: true
+      filter:
+        tags: [data, voice, guest]
+      nodes:
+        - name: S2-LEAF1
+          id: 1
+          mgmt_ip: 192.168.0.22/24
+          uplink_switch_interfaces: [Ethernet2, Ethernet2]
+        - name: S2-LEAF2
+          id: 2
+          mgmt_ip: 192.168.0.23/24
+          uplink_switch_interfaces: [Ethernet3, Ethernet3]
+
+    # ---- IDF2: S2-LEAF3/4 MLAG pair ----
+    - group: SITE2_IDF2
+      mlag: true
+      filter:
+        tags: [data, voice, guest]
+      nodes:
+        - name: S2-LEAF3
+          id: 3
+          mgmt_ip: 192.168.0.24/24
+          uplink_switch_interfaces: [Ethernet4, Ethernet4]
+        - name: S2-LEAF4
+          id: 4
+          mgmt_ip: 192.168.0.25/24
+          uplink_switch_interfaces: [Ethernet5, Ethernet5]
+
+    # ---- IDF3: S2-LEAF5/6 MLAG pair (distribution layer for LEAF7/8) ----
+    - group: SITE2_IDF3
+      mlag: true
+      filter:
+        tags: [data, voice, guest]
+      nodes:
+        - name: S2-LEAF5
+          id: 5
+          mgmt_ip: 192.168.0.26/24
+          uplink_switch_interfaces: [Ethernet7, Ethernet7]
+        - name: S2-LEAF6
+          id: 6
+          mgmt_ip: 192.168.0.27/24
+          uplink_switch_interfaces: [Ethernet8, Ethernet8]
+
+    # ---- IDF3 Member Leafs: S2-LEAF7/8 (uplink to LEAF5/6 MLAG pair) ----
+    - group: SITE2_IDF3_ACCESS
+      mlag: false
+      uplink_switches: [S2-LEAF5, S2-LEAF6]
+      uplink_interfaces: [Ethernet2, Ethernet3]
+      filter:
+        tags: [data, voice, guest]
+      nodes:
+        - name: S2-LEAF7
+          id: 7
+          mgmt_ip: 192.168.0.28/24
+          uplink_switch_interfaces: [Ethernet4, Ethernet4]
+        - name: S2-LEAF8
+          id: 8
+          mgmt_ip: 192.168.0.29/24
+          uplink_switch_interfaces: [Ethernet5, Ethernet5]
+
+# vEOS-lab override
+p2p_uplinks_mtu: 1500
+
+# IGMP snooping
+default_igmp_snooping_enabled: false

@@ -1,0 +1,6 @@
+---
+type: leaf
+
+# custom_structured_configuration_ethernet_interfaces:
+#   - name: Ethernet13
+#     snmp_trap_link_change: true

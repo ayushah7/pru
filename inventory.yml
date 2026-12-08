@@ -1,0 +1,89 @@
+---
+all:
+  children:
+    DUAL_CAMPUS:
+      vars:
+        ansible_network_os: eos
+        mcp_read_allowed: true
+        ansible_user: cvpadmin
+        ansible_password: "{{ lookup('env', 'LABPASSPHRASE') }}"
+        mcp_password_env: EOS_MCP_PASSWORD
+        mcp_validate_certs: false
+      children:
+        # ========================================
+        # SITE 1
+        # ========================================
+        SITE1:
+          children:
+            SITE1_FABRIC:
+              children:
+                SITE1_SPINES:
+                  hosts:
+                    S1-SPLINE1:
+                      ansible_host: 10.18.167.128
+                    S1-SPLINE2:
+                      ansible_host: 10.18.170.89
+                SITE1_LEAFS:
+                  hosts:
+                    S1-LEAF1:
+                      ansible_host: 10.18.170.101
+                    S1-LEAF2:
+                      ansible_host: 10.18.170.109
+                    S1-LEAF3:
+                      ansible_host: 10.18.170.90
+                    S1-LEAF4:
+                      ansible_host: 10.18.170.32
+                    S1-LEAF5:
+                      ansible_host: 10.18.170.67
+                    S1-LEAF6:
+                      ansible_host: 10.18.170.96
+                    S1-LEAF7:
+                      ansible_host: 10.18.144.74
+                    S1-LEAF8:
+                      ansible_host: 10.18.170.100
+            SITE1_NETWORK_SERVICES:
+              children:
+                SITE1_SPINES:
+                SITE1_LEAFS:
+            SITE1_NETWORK_PORTS:
+              children:
+                SITE1_LEAFS:
+
+        # ========================================
+        # SITE 2
+        # ========================================
+        SITE2:
+          children:
+            SITE2_FABRIC:
+              children:
+                SITE2_SPINES:
+                  hosts:
+                    S2-SPLINE1:
+                      ansible_host: 10.18.170.64
+                    S2-SPLINE2:
+                      ansible_host: 10.18.170.46
+                SITE2_LEAFS:
+                  hosts:
+                    S2-LEAF1:
+                      ansible_host: 10.18.144.240
+                    S2-LEAF2:
+                      ansible_host: 10.18.153.242
+                    S2-LEAF3:
+                      ansible_host: 10.18.170.84
+                    S2-LEAF4:
+                      ansible_host: 10.18.170.103
+                    S2-LEAF5:
+                      ansible_host: 10.18.170.40
+                    S2-LEAF6:
+                      ansible_host: 10.18.170.73
+                    S2-LEAF7:
+                      ansible_host: 10.18.144.238
+                    S2-LEAF8:
+                      ansible_host: 10.18.153.241
+            SITE2_NETWORK_SERVICES:
+              children:
+                SITE2_SPINES:
+                SITE2_LEAFS:
+            SITE2_NETWORK_PORTS:
+              children:
+                SITE2_LEAFS:

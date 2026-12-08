@@ -1,0 +1,16 @@
+---
+- name: Deploy Site 1 Configs via eAPI
+  hosts: SITE1_FABRIC
+  gather_facts: false
+  tasks:
+    - name: Deploy Configurations
+      ansible.builtin.import_role:
+        name: arista.avd.eos_config_deploy_eapi
+
+- name: Deploy Site 2 Configs via eAPI
+  hosts: SITE2_FABRIC
+  gather_facts: false
+  tasks:
+    - name: Deploy Configurations
+      ansible.builtin.import_role:
+        name: arista.avd.eos_config_deploy_eapi
