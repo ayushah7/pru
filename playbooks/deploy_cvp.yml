@@ -8,7 +8,7 @@
       ansible.builtin.import_role:
         name: arista.avd.cv_deploy
       vars:
-        cv_server: www.arista.io
+        cv_server: www.cv-prod-us-4.arista.io
         cv_token: "{{ lookup('env', 'CV_TOKEN') | default(lookup('file', playbook_dir ~ '/cvaas-token.tok'), true) }}"
         cv_submit_workspace: false
         cv_run_change_control: false
@@ -23,7 +23,7 @@
       ansible.builtin.import_role:
         name: arista.avd.cv_deploy
       vars:
-        cv_server: www.arista.io
+        cv_server: www.cv-prod-us-4.arista.io
         cv_token: "{{ lookup('env', 'CV_TOKEN') | default(lookup('file', playbook_dir ~ '/cvaas-token.tok'), true) }}"
         cv_submit_workspace: false
         cv_run_change_control: false
