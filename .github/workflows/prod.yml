@@ -49,7 +49,7 @@ jobs:
         if: steps.filter-site1.outputs.workflows == 'true' || steps.filter-site2.outputs.workflows == 'true'
 
       - name: Write CV token
-        run: echo "$CV_TOKEN" > playbooks/token.tok
+        run: echo "$CV_TOKEN" > playbooks/cvaas-token.tok
         if: steps.filter-site1.outputs.workflows == 'true' || steps.filter-site2.outputs.workflows == 'true'
 
       - name: Build and deploy site 1
