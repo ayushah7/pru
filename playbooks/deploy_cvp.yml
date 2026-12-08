@@ -9,7 +9,7 @@
         name: arista.avd.cv_deploy
       vars:
         cv_server: www.arista.io
-        cv_token: "{{ lookup('file', playbook_dir ~ '/cvaas-token.tok') }}"
+        cv_token: "{{ lookup('env', 'CV_TOKEN') | default(lookup('file', playbook_dir ~ '/cvaas-token.tok'), true) }}"
         cv_submit_workspace: false
         cv_run_change_control: false
         cv_verify_certs: false
@@ -24,7 +24,7 @@
         name: arista.avd.cv_deploy
       vars:
         cv_server: www.arista.io
-        cv_token: "{{ lookup('file', playbook_dir ~ '/cvaas-token.tok') }}"
+        cv_token: "{{ lookup('env', 'CV_TOKEN') | default(lookup('file', playbook_dir ~ '/cvaas-token.tok'), true) }}"
         cv_submit_workspace: false
         cv_run_change_control: false
         cv_verify_certs: false
