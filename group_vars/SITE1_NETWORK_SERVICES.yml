@@ -5,11 +5,11 @@ tenants:
       - name: default
         mlag_ibgp_peering_vlan: 4093
         svis:
-          # - id: 10
-          #   name: DATA
-          #   enabled: true
-          #   tags: [data]
-          #   ip_address_virtual: 10.1.10.1/24
+          - id: 10
+            name: DATA
+            enabled: true
+            tags: [data]
+            ip_address_virtual: 10.1.10.1/24
           # - id: 20
           #   name: VOICE
           #   enabled: true
