@@ -15,8 +15,8 @@ tenants:
             enabled: true
             tags: [voice]
             ip_address_virtual: 10.2.20.1/24
-          # - id: 30
-          #   name: GUEST
-          #   enabled: true
-          #   tags: [guest]
-          #   ip_address_virtual: 10.2.30.1/24
+          - id: 30
+            name: GUEST
+            enabled: true
+            tags: [guest]
+            ip_address_virtual: 10.2.30.1/24
