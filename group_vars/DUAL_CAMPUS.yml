@@ -45,7 +45,7 @@ custom_structured_configuration_aaa_authorization:
 # Management eAPI (no longer enabled by default in AVD 6.x)
 management_eapi:
   enabled: true
-  
+
 
 # OOB Management
 mgmt_gateway: 192.168.0.1
