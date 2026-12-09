@@ -108,7 +108,7 @@ generate_cv_tags:
 
 custom_structured_configuration_eos_cli: |
   daemon TerminAttr
-   exec /usr/bin/TerminAttr -smashexcludes=ale,flexCounter,hardware,kni,pulse,strata -cvaddr=192.168.0.5:9910 -cvauth=token,/tmp/token -cvvrf=default -taillogs
+   exec /usr/bin/TerminAttr -cvopt onprem.addr=192.168.0.5:9910 -cvopt onprem.auth=token,/tmp/token -cvopt onprem.vrf=default -cvopt cvaas.addr=apiserver.cv-prod-us-4.arista.io:443 -cvopt cvaas.auth=token-secure,/tmp/cvaas-token -cvopt cvaas.vrf=default -smashexcludes=ale,flexCounter,hardware,kni,pulse,strata -taillogs
    no shutdown
   agent KernelFib environment KERNELFIB_PROGRAM_ALL_ECMP='true'
   username cwomble secret *

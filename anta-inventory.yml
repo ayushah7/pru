@@ -2,66 +2,66 @@
 anta_inventory:
   hosts:
     # SITE 1 - Spines
-    - host: 10.18.167.128
+    - host: 10.18.138.111
       name: S1-SPLINE1
       tags: ["site1", "spine"]
-    - host: 10.18.170.89
+    - host: 10.18.138.126
       name: S1-SPLINE2
       tags: ["site1", "spine"]
     # SITE 1 - Leafs
-    - host: 10.18.170.101
+    - host: 10.18.138.115
       name: S1-LEAF1
       tags: ["site1", "leaf"]
-    - host: 10.18.170.109
+    - host: 10.18.138.119
       name: S1-LEAF2
       tags: ["site1", "leaf"]
-    - host: 10.18.170.90
+    - host: 10.18.138.112
       name: S1-LEAF3
       tags: ["site1", "leaf"]
-    - host: 10.18.170.32
+    - host: 10.18.138.140
       name: S1-LEAF4
       tags: ["site1", "leaf"]
-    - host: 10.18.170.67
+    - host: 10.18.138.128
       name: S1-LEAF5
       tags: ["site1", "leaf"]
-    - host: 10.18.170.96
+    - host: 10.18.138.127
       name: S1-LEAF6
       tags: ["site1", "leaf"]
-    - host: 10.18.144.74
+    - host: 10.18.138.117
       name: S1-LEAF7
       tags: ["site1", "leaf"]
-    - host: 10.18.170.100
+    - host: 10.18.138.133
       name: S1-LEAF8
       tags: ["site1", "leaf"]
     # SITE 2 - Spines
-    - host: 10.18.170.64
+    - host: 10.18.138.136
       name: S2-SPLINE1
       tags: ["site2", "spine"]
-    - host: 10.18.170.46
+    - host: 10.18.138.118
       name: S2-SPLINE2
       tags: ["site2", "spine"]
     # SITE 2 - Leafs
-    - host: 10.18.144.240
+    - host: 10.18.138.131
       name: S2-LEAF1
       tags: ["site2", "leaf"]
-    - host: 10.18.153.242
+    - host: 10.18.138.130
       name: S2-LEAF2
       tags: ["site2", "leaf"]
-    - host: 10.18.170.84
+    - host: 10.18.138.125
       name: S2-LEAF3
       tags: ["site2", "leaf"]
-    - host: 10.18.170.103
+    - host: 10.18.138.120
       name: S2-LEAF4
       tags: ["site2", "leaf"]
-    - host: 10.18.170.40
+    - host: 10.18.138.121
       name: S2-LEAF5
       tags: ["site2", "leaf"]
-    - host: 10.18.170.73
+    - host: 10.18.138.113
       name: S2-LEAF6
       tags: ["site2", "leaf"]
-    - host: 10.18.144.238
+    - host: 10.18.138.135
       name: S2-LEAF7
       tags: ["site2", "leaf"]
-    - host: 10.18.153.241
+    - host: 10.18.138.129
       name: S2-LEAF8
       tags: ["site2", "leaf"]

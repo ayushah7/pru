@@ -9,44 +9,44 @@ all:
         SITE1_FABRIC:
           hosts:
             S1-SPLINE1:
-              ansible_host: 192.168.0.10
+              ansible_host: 10.18.138.111
             S1-SPLINE2:
-              ansible_host: 192.168.0.11
+              ansible_host: 10.18.138.126
             S1-LEAF1:
-              ansible_host: 192.168.0.12
+              ansible_host: 10.18.138.115
             S1-LEAF2:
-              ansible_host: 192.168.0.13
+              ansible_host: 10.18.138.119
             S1-LEAF3:
-              ansible_host: 192.168.0.14
+              ansible_host: 10.18.138.112
             S1-LEAF4:
-              ansible_host: 192.168.0.15
+              ansible_host: 10.18.138.140
             S1-LEAF5:
-              ansible_host: 192.168.0.16
+              ansible_host: 10.18.138.128
             S1-LEAF6:
-              ansible_host: 192.168.0.17
+              ansible_host: 10.18.138.127
             S1-LEAF7:
-              ansible_host: 192.168.0.18
+              ansible_host: 10.18.138.117
             S1-LEAF8:
-              ansible_host: 192.168.0.19
+              ansible_host: 10.18.138.133
         SITE2_FABRIC:
           hosts:
             S2-SPLINE1:
-              ansible_host: 192.168.0.20
+              ansible_host: 10.18.138.136
             S2-SPLINE2:
-              ansible_host: 192.168.0.21
+              ansible_host: 10.18.138.118
             S2-LEAF1:
-              ansible_host: 192.168.0.22
+              ansible_host: 10.18.138.131
             S2-LEAF2:
-              ansible_host: 192.168.0.23
+              ansible_host: 10.18.138.130
             S2-LEAF3:
-              ansible_host: 192.168.0.24
+              ansible_host: 10.18.138.125
             S2-LEAF4:
-              ansible_host: 192.168.0.25
+              ansible_host: 10.18.138.120
             S2-LEAF5:
-              ansible_host: 192.168.0.26
+              ansible_host: 10.18.138.121
             S2-LEAF6:
-              ansible_host: 192.168.0.27
+              ansible_host: 10.18.138.113
             S2-LEAF7:
-              ansible_host: 192.168.0.28
+              ansible_host: 10.18.138.135
             S2-LEAF8:
-              ansible_host: 192.168.0.29
+              ansible_host: 10.18.138.129

@@ -20,27 +20,27 @@ all:
                 SITE1_SPINES:
                   hosts:
                     S1-SPLINE1:
-                      ansible_host: 10.18.167.128
+                      ansible_host: 10.18.138.111
                     S1-SPLINE2:
-                      ansible_host: 10.18.170.89
+                      ansible_host: 10.18.138.126
                 SITE1_LEAFS:
                   hosts:
                     S1-LEAF1:
-                      ansible_host: 10.18.170.101
+                      ansible_host: 10.18.138.115
                     S1-LEAF2:
-                      ansible_host: 10.18.170.109
+                      ansible_host: 10.18.138.119
                     S1-LEAF3:
-                      ansible_host: 10.18.170.90
+                      ansible_host: 10.18.138.112
                     S1-LEAF4:
-                      ansible_host: 10.18.170.32
+                      ansible_host: 10.18.138.140
                     S1-LEAF5:
-                      ansible_host: 10.18.170.67
+                      ansible_host: 10.18.138.128
                     S1-LEAF6:
-                      ansible_host: 10.18.170.96
+                      ansible_host: 10.18.138.127
                     S1-LEAF7:
-                      ansible_host: 10.18.144.74
+                      ansible_host: 10.18.138.117
                     S1-LEAF8:
-                      ansible_host: 10.18.170.100
+                      ansible_host: 10.18.138.133
             SITE1_NETWORK_SERVICES:
               children:
                 SITE1_SPINES:
@@ -59,27 +59,27 @@ all:
                 SITE2_SPINES:
                   hosts:
                     S2-SPLINE1:
-                      ansible_host: 10.18.170.64
+                      ansible_host: 10.18.138.136
                     S2-SPLINE2:
-                      ansible_host: 10.18.170.46
+                      ansible_host: 10.18.138.118
                 SITE2_LEAFS:
                   hosts:
                     S2-LEAF1:
-                      ansible_host: 10.18.144.240
+                      ansible_host: 10.18.138.131
                     S2-LEAF2:
-                      ansible_host: 10.18.153.242
+                      ansible_host: 10.18.138.130
                     S2-LEAF3:
-                      ansible_host: 10.18.170.84
+                      ansible_host: 10.18.138.125
                     S2-LEAF4:
-                      ansible_host: 10.18.170.103
+                      ansible_host: 10.18.138.120
                     S2-LEAF5:
-                      ansible_host: 10.18.170.40
+                      ansible_host: 10.18.138.121
                     S2-LEAF6:
-                      ansible_host: 10.18.170.73
+                      ansible_host: 10.18.138.113
                     S2-LEAF7:
-                      ansible_host: 10.18.144.238
+                      ansible_host: 10.18.138.135
                     S2-LEAF8:
-                      ansible_host: 10.18.153.241
+                      ansible_host: 10.18.138.129
             SITE2_NETWORK_SERVICES:
               children:
                 SITE2_SPINES:

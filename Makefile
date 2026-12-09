@@ -15,3 +15,6 @@ anta-site-1:
 
 anta-site-2:
 	ansible-playbook playbooks/anta.yml --limit SITE2_FABRIC
+
+onboard-cvaas:
+	ansible-playbook -i onboard-inventory.yml playbooks/cvaas_onboard.yml
