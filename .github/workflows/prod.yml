@@ -49,6 +49,13 @@ jobs:
               - 'group_vars/SITE2_*'
               - 'group_vars/DUAL_CAMPUS.yml'
 
+      - name: Debug CV_TOKEN
+        run: echo "CV_TOKEN length is ${#CV_TOKEN}"
+
+      - name: Write CV token
+        run: printf '%s' "$CV_TOKEN" > playbooks/cvaas-token.tok
+        if: steps.filter-site1.outputs.workflows == 'true' || steps.filter-site2.outputs.workflows == 'true'
+
       - name: Build and deploy site 1
         run: make build-site-1 deploy-site-1
         if: steps.filter-site1.outputs.workflows == 'true'
