@@ -56,9 +56,7 @@ mgmt_interface_settings:
 # DNS (AVD v6 format)
 dns_settings:
   servers:
-    - ip_address: 8.8.4.4
-      vrf: default
-    - ip_address: 8.8.8.8
+    - ip_address: 169.254.169.254
       vrf: default
 
 # NTP (AVD v6 format)

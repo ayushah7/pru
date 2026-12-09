@@ -300,8 +300,7 @@ ip_name_server:
   vrfs:
   - name: default
     servers:
-    - ip_address: 8.8.4.4
-    - ip_address: 8.8.8.8
+    - ip_address: 169.254.169.254
 local_users:
 - name: ansible
   privilege: 15
