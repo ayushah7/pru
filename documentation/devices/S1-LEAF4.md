@@ -92,10 +92,10 @@ ip name-server vrf default 8.8.8.8
 
 NTP servers VRF: default
 
-| Server | Preferred | Burst | iBurst | Version | Min Poll | Max Poll | Local-interface | Source Address | Key |
-| ------ | --------- | ----- | ------ | ------- | -------- | -------- | --------------- | -------------- | --- |
-| pool.ntp.org | - | - | - | - | - | - | - | - | - |
-| time.google.com | True | - | - | - | - | - | - | - | - |
+| Server | Preferred | Burst | iBurst | Version | Min Poll | Max Poll | Local-interface | Key |
+| ------ | --------- | ----- | ------ | ------- | -------- | -------- | --------------- | --- |
+| pool.ntp.org | - | - | - | - | - | - | - | - |
+| time.google.com | True | - | - | - | - | - | - | - |
 
 #### NTP Device Configuration
 
@@ -436,7 +436,7 @@ service routing protocols model multi-agent
 | VRF | Routing Enabled |
 | --- | --------------- |
 | default | False |
-| default | False |
+| default | false |
 
 ### Static Routes
 
@@ -487,7 +487,7 @@ no ip igmp snooping
 ```eos
 !
 daemon TerminAttr
- exec /usr/bin/TerminAttr -smashexcludes=ale,flexCounter,hardware,kni,pulse,strata -cvaddr=192.168.0.5:9910 -cvauth=token,/tmp/token -cvvrf=default -taillogs
+ exec /usr/bin/TerminAttr -cvopt onprem.addr=192.168.0.5:9910 -cvopt onprem.auth=token,/tmp/token -cvopt onprem.vrf=default -cvopt cvaas.addr=apiserver.cv-prod-us-4.arista.io:443 -cvopt cvaas.auth=token-secure,/tmp/onboarding-token -cvopt cvaas.vrf=default -disableaaa -smashexcludes=ale,flexCounter,hardware,kni,pulse,strata -ingestexclude=/Sysdb/cell/1/agent,/Sysdb/cell/2/agent -taillogs
  no shutdown
 agent KernelFib environment KERNELFIB_PROGRAM_ALL_ECMP='true'
 username cwomble secret *

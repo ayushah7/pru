@@ -97,10 +97,10 @@ ip name-server vrf default 8.8.8.8
 
 NTP servers VRF: default
 
-| Server | Preferred | Burst | iBurst | Version | Min Poll | Max Poll | Local-interface | Source Address | Key |
-| ------ | --------- | ----- | ------ | ------- | -------- | -------- | --------------- | -------------- | --- |
-| pool.ntp.org | - | - | - | - | - | - | - | - | - |
-| time.google.com | True | - | - | - | - | - | - | - | - |
+| Server | Preferred | Burst | iBurst | Version | Min Poll | Max Poll | Local-interface | Key |
+| ------ | --------- | ----- | ------ | ------- | -------- | -------- | --------------- | --- |
+| pool.ntp.org | - | - | - | - | - | - | - | - |
+| time.google.com | True | - | - | - | - | - | - | - |
 
 #### NTP Device Configuration
 
@@ -264,6 +264,7 @@ vlan internal order ascending range 1006 1199
 | 10 | DATA | - |
 | 20 | VOICE | - |
 | 30 | GUEST | - |
+| 40 | MGMT | - |
 | 4093 | MLAG_L3_VRF_default | MLAG |
 | 4094 | MLAG | MLAG |
 
@@ -279,6 +280,9 @@ vlan 20
 !
 vlan 30
    name GUEST
+!
+vlan 40
+   name MGMT
 !
 vlan 4093
    name MLAG_L3_VRF_default
@@ -460,6 +464,7 @@ interface Loopback0
 | Vlan10 | DATA | default | - | False |
 | Vlan20 | VOICE | default | - | False |
 | Vlan30 | GUEST | default | - | False |
+| Vlan40 | MGMT | default | - | False |
 | Vlan4093 | MLAG_L3_VRF_default | default | 1500 | False |
 | Vlan4094 | MLAG | default | 1500 | False |
 
@@ -470,6 +475,7 @@ interface Loopback0
 | Vlan10 | default | - | 10.1.10.1/24 | - | - | - |
 | Vlan20 | default | - | 10.1.20.1/24 | - | - | - |
 | Vlan30 | default | - | 10.1.30.1/24 | - | - | - |
+| Vlan40 | default | - | 10.1.40.1/24 | - | - | - |
 | Vlan4093 | default | 10.1.253.0/31 | - | - | - | - |
 | Vlan4094 | default | 192.168.100.0/31 | - | - | - | - |
 
@@ -491,6 +497,11 @@ interface Vlan30
    description GUEST
    no shutdown
    ip address virtual 10.1.30.1/24
+!
+interface Vlan40
+   description MGMT
+   no shutdown
+   ip address virtual 10.1.40.1/24
 !
 interface Vlan4093
    description MLAG_L3_VRF_default
@@ -553,7 +564,7 @@ ip routing
 | VRF | Routing Enabled |
 | --- | --------------- |
 | default | False |
-| default | False |
+| default | false |
 
 ### Static Routes
 
@@ -645,7 +656,7 @@ route-map RM-CONN-2-BGP-VRFS permit 20
 ```eos
 !
 daemon TerminAttr
- exec /usr/bin/TerminAttr -smashexcludes=ale,flexCounter,hardware,kni,pulse,strata -cvaddr=192.168.0.5:9910 -cvauth=token,/tmp/token -cvvrf=default -taillogs
+ exec /usr/bin/TerminAttr -cvopt onprem.addr=192.168.0.5:9910 -cvopt onprem.auth=token,/tmp/token -cvopt onprem.vrf=default -cvopt cvaas.addr=apiserver.cv-prod-us-4.arista.io:443 -cvopt cvaas.auth=token-secure,/tmp/onboarding-token -cvopt cvaas.vrf=default -disableaaa -smashexcludes=ale,flexCounter,hardware,kni,pulse,strata -ingestexclude=/Sysdb/cell/1/agent,/Sysdb/cell/2/agent -taillogs
  no shutdown
 agent KernelFib environment KERNELFIB_PROGRAM_ALL_ECMP='true'
 username cwomble secret *
