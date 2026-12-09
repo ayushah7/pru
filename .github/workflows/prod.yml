@@ -19,8 +19,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install Python requirements
-        run: pip install -r requirements.txt
+      - name: Check environment
+        run: |
+          which python3 || echo "no python3"
+          which pip || echo "no pip"
+          which pip3 || echo "no pip3"
+          which ansible-playbook || echo "no ansible-playbook"
+          which ansible-galaxy || echo "no ansible-galaxy"
+          python3 --version || echo "no python3"
+          ls /usr/bin/python* || echo "no python in /usr/bin"
+          ls /usr/local/bin/python* || echo "no python in /usr/local/bin"
 
       - name: Check paths for site 1
         uses: dorny/paths-filter@v3
