@@ -262,6 +262,7 @@ vlan internal order ascending range 1006 1199
 | 20 | VOICE | - |
 | 30 | GUEST | - |
 | 40 | MGMT | - |
+| 50 | SECURITY | - |
 | 4093 | MLAG_L3_VRF_default | MLAG |
 | 4094 | MLAG | MLAG |
 
@@ -280,6 +281,9 @@ vlan 30
 !
 vlan 40
    name MGMT
+!
+vlan 50
+   name SECURITY
 !
 vlan 4093
    name MLAG_L3_VRF_default
@@ -462,6 +466,7 @@ interface Loopback0
 | Vlan20 | VOICE | default | - | False |
 | Vlan30 | GUEST | default | - | False |
 | Vlan40 | MGMT | default | - | False |
+| Vlan50 | SECURITY | default | - | False |
 | Vlan4093 | MLAG_L3_VRF_default | default | 1500 | False |
 | Vlan4094 | MLAG | default | 1500 | False |
 
@@ -473,6 +478,7 @@ interface Loopback0
 | Vlan20 | default | - | 10.1.20.1/24 | - | - | - |
 | Vlan30 | default | - | 10.1.30.1/24 | - | - | - |
 | Vlan40 | default | - | 10.1.40.1/24 | - | - | - |
+| Vlan50 | default | - | 10.1.50.1/24 | - | - | - |
 | Vlan4093 | default | 10.1.253.0/31 | - | - | - | - |
 | Vlan4094 | default | 192.168.100.0/31 | - | - | - | - |
 
@@ -499,6 +505,11 @@ interface Vlan40
    description MGMT
    no shutdown
    ip address virtual 10.1.40.1/24
+!
+interface Vlan50
+   description SECURITY
+   no shutdown
+   ip address virtual 10.1.50.1/24
 !
 interface Vlan4093
    description MLAG_L3_VRF_default

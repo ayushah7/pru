@@ -26,3 +26,8 @@ tenants:
             enabled: true
             tags: [mgmt]
             ip_address_virtual: 10.1.40.1/24
+          - id: 50
+            name: SECURITY
+            enabled: true
+            tags: [security]
+            ip_address_virtual: 10.1.50.1/24

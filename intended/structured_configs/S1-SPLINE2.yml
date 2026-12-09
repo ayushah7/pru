@@ -286,6 +286,15 @@ vlan_interfaces:
     - SITE1_CAMPUS
     tags:
     - mgmt
+- name: Vlan50
+  description: SECURITY
+  shutdown: false
+  ip_address_virtual: 10.1.50.1/24
+  metadata:
+    tenants:
+    - SITE1_CAMPUS
+    tags:
+    - security
 - name: Vlan4093
   description: MLAG_L3_VRF_default
   shutdown: false
@@ -326,6 +335,11 @@ vlans:
     - SITE1_CAMPUS
 - id: 40
   name: MGMT
+  metadata:
+    tenants:
+    - SITE1_CAMPUS
+- id: 50
+  name: SECURITY
   metadata:
     tenants:
     - SITE1_CAMPUS
