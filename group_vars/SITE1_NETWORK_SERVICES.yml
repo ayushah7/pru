@@ -1,5 +1,5 @@
 ---
-# Site 1 Network Services - PRU Campus
+# Site 1 Network Services
 tenants:
   - name: SITE1_CAMPUS
     vrfs:
