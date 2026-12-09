@@ -19,16 +19,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Check environment
-        run: |
-          which python3 || echo "no python3"
-          which pip || echo "no pip"
-          which pip3 || echo "no pip3"
-          which ansible-playbook || echo "no ansible-playbook"
-          which ansible-galaxy || echo "no ansible-galaxy"
-          python3 --version || echo "no python3"
-          ls /usr/bin/python* || echo "no python in /usr/bin"
-          ls /usr/local/bin/python* || echo "no python in /usr/local/bin"
+      - name: Install pip
+        run: python3 -m ensurepip --upgrade || sudo apt-get update && sudo apt-get install -y python3-pip
+
+      - name: Install Python requirements
+        run: python3 -m pip install -r requirements.txt
+
+      - name: Install collections
+        run: ansible-galaxy collection install -r requirements.yml
 
       - name: Check paths for site 1
         uses: dorny/paths-filter@v3
@@ -47,10 +45,6 @@ jobs:
             workflows:
               - 'group_vars/SITE2_*'
               - 'group_vars/DUAL_CAMPUS.yml'
-
-      - name: Install collections
-        run: ansible-galaxy collection install -r requirements.yml
-        if: steps.filter-site1.outputs.workflows == 'true' || steps.filter-site2.outputs.workflows == 'true'
 
       - name: Build and deploy site 1
         run: make build-site-1 deploy-site-1
