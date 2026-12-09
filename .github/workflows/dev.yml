@@ -35,6 +35,7 @@ jobs:
           filters: |
             workflows:
               - 'group_vars/SITE1_*'
+              - 'group_vars/DUAL_CAMPUS.yml'
 
       - name: Check paths for site 2
         uses: dorny/paths-filter@v3
@@ -43,6 +44,7 @@ jobs:
           filters: |
             workflows:
               - 'group_vars/SITE2_*'
+              - 'group_vars/DUAL_CAMPUS.yml'
 
       - name: Install collections
         run: ansible-galaxy collection install -r requirements.yml
