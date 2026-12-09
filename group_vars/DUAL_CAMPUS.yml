@@ -47,8 +47,7 @@ management_eapi:
   enabled: true
 
 
-# OOB Management
-mgmt_gateway: 192.168.0.1
+# OOB Management - mgmt_gateway removed, ACT lab manages its own default route
 mgmt_interface_settings:
   interface: Management1
   vrf: default
@@ -106,7 +105,7 @@ generate_cv_tags:
 
 custom_structured_configuration_eos_cli: |
   daemon TerminAttr
-   exec /usr/bin/TerminAttr -cvopt onprem.addr=192.168.0.5:9910 -cvopt onprem.auth=token,/tmp/token -cvopt onprem.vrf=default -cvopt cvaas.addr=apiserver.cv-prod-us-4.arista.io:443 -cvopt cvaas.auth=token-secure,/tmp/onboarding-token -cvopt cvaas.vrf=default -disableaaa -smashexcludes=ale,flexCounter,hardware,kni,pulse,strata -ingestexclude=/Sysdb/cell/1/agent,/Sysdb/cell/2/agent -taillogs
+   exec /usr/bin/TerminAttr -cvaddr=apiserver.cv-prod-us-4.arista.io:443 -cvauth=token-secure,/tmp/onboarding-token -cvvrf=default -disableaaa -smashexcludes=ale,flexCounter,hardware,kni,pulse,strata -ingestexclude=/Sysdb/cell/1/agent,/Sysdb/cell/2/agent -taillogs
    no shutdown
   agent KernelFib environment KERNELFIB_PROGRAM_ALL_ECMP='true'
   username cwomble secret *
