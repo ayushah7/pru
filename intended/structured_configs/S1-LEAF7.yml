@@ -97,7 +97,7 @@ port_channel_interfaces:
     enabled: true
     mode: trunk
     trunk:
-      allowed_vlan: none
+      allowed_vlan: 10,20,30
 service_routing_protocols_model: multi-agent
 spanning_tree:
   mode: mstp
@@ -114,6 +114,22 @@ vlan_internal_order:
   range:
     beginning: 1006
     ending: 1199
+vlans:
+- id: 10
+  name: DATA
+  metadata:
+    tenants:
+    - SITE1_CAMPUS
+- id: 20
+  name: VOICE
+  metadata:
+    tenants:
+    - SITE1_CAMPUS
+- id: 30
+  name: GUEST
+  metadata:
+    tenants:
+    - SITE1_CAMPUS
 vrfs:
 - name: default
   ip_routing: false

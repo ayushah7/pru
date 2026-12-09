@@ -92,10 +92,10 @@ ip name-server vrf default 8.8.8.8
 
 NTP servers VRF: default
 
-| Server | Preferred | Burst | iBurst | Version | Min Poll | Max Poll | Local-interface | Key |
-| ------ | --------- | ----- | ------ | ------- | -------- | -------- | --------------- | --- |
-| pool.ntp.org | - | - | - | - | - | - | - | - |
-| time.google.com | True | - | - | - | - | - | - | - |
+| Server | Preferred | Burst | iBurst | Version | Min Poll | Max Poll | Local-interface | Source Address | Key |
+| ------ | --------- | ----- | ------ | ------- | -------- | -------- | --------------- | -------------- | --- |
+| pool.ntp.org | - | - | - | - | - | - | - | - | - |
+| time.google.com | True | - | - | - | - | - | - | - | - |
 
 #### NTP Device Configuration
 
@@ -256,11 +256,23 @@ vlan internal order ascending range 1006 1199
 
 | VLAN ID | Name | Trunk Groups |
 | ------- | ---- | ------------ |
+| 10 | DATA | - |
+| 20 | VOICE | - |
+| 30 | GUEST | - |
 | 4094 | MLAG | MLAG |
 
 ### VLANs Device Configuration
 
 ```eos
+!
+vlan 10
+   name DATA
+!
+vlan 20
+   name VOICE
+!
+vlan 30
+   name GUEST
 !
 vlan 4094
    name MLAG
@@ -278,10 +290,10 @@ vlan 4094
 | Interface | Description | Mode | VLANs | Native VLAN | Trunk Group | Channel-Group |
 | --------- | ----------- | ---- | ----- | ----------- | ----------- | ------------- |
 | Ethernet1 | MLAG_S1-LEAF5_Ethernet1 | *trunk | *- | *- | *MLAG | 1 |
-| Ethernet2 | L2_S1-SPLINE1_Ethernet8 | *trunk | *none | *- | *- | 2 |
-| Ethernet3 | L2_S1-SPLINE2_Ethernet8 | *trunk | *none | *- | *- | 2 |
-| Ethernet4 | L2_S1-LEAF7_Ethernet3 | *trunk | *none | *- | *- | 4 |
-| Ethernet5 | L2_S1-LEAF8_Ethernet3 | *trunk | *none | *- | *- | 5 |
+| Ethernet2 | L2_S1-SPLINE1_Ethernet8 | *trunk | *10,20,30 | *- | *- | 2 |
+| Ethernet3 | L2_S1-SPLINE2_Ethernet8 | *trunk | *10,20,30 | *- | *- | 2 |
+| Ethernet4 | L2_S1-LEAF7_Ethernet3 | *trunk | *10,20,30 | *- | *- | 4 |
+| Ethernet5 | L2_S1-LEAF8_Ethernet3 | *trunk | *10,20,30 | *- | *- | 5 |
 | Ethernet6 | MLAG_S1-LEAF5_Ethernet6 | *trunk | *- | *- | *MLAG | 1 |
 
 *Inherited from Port-Channel Interface
@@ -330,9 +342,9 @@ interface Ethernet6
 | Interface | Description | Mode | VLANs | Native VLAN | Trunk Group | LACP Fallback Timeout | LACP Fallback Mode | MLAG ID | EVPN ESI |
 | --------- | ----------- | ---- | ----- | ----------- | ----------- | --------------------- | ------------------ | ------- | -------- |
 | Port-Channel1 | MLAG_S1-LEAF5_Port-Channel1 | trunk | - | - | MLAG | - | - | - | - |
-| Port-Channel2 | L2_SITE1_SPINE_GROUP_Port-Channel7 | trunk | none | - | - | - | - | 2 | - |
-| Port-Channel4 | L2_S1-LEAF7_Port-Channel2 | trunk | none | - | - | - | - | 4 | - |
-| Port-Channel5 | L2_S1-LEAF8_Port-Channel2 | trunk | none | - | - | - | - | 5 | - |
+| Port-Channel2 | L2_SITE1_SPINE_GROUP_Port-Channel7 | trunk | 10,20,30 | - | - | - | - | 2 | - |
+| Port-Channel4 | L2_S1-LEAF7_Port-Channel2 | trunk | 10,20,30 | - | - | - | - | 4 | - |
+| Port-Channel5 | L2_S1-LEAF8_Port-Channel2 | trunk | 10,20,30 | - | - | - | - | 5 | - |
 
 #### Port-Channel Interfaces Device Configuration
 
@@ -348,7 +360,7 @@ interface Port-Channel1
 interface Port-Channel2
    description L2_SITE1_SPINE_GROUP_Port-Channel7
    no shutdown
-   switchport trunk allowed vlan none
+   switchport trunk allowed vlan 10,20,30
    switchport mode trunk
    switchport
    mlag 2
@@ -356,7 +368,7 @@ interface Port-Channel2
 interface Port-Channel4
    description L2_S1-LEAF7_Port-Channel2
    no shutdown
-   switchport trunk allowed vlan none
+   switchport trunk allowed vlan 10,20,30
    switchport mode trunk
    switchport
    mlag 4
@@ -364,7 +376,7 @@ interface Port-Channel4
 interface Port-Channel5
    description L2_S1-LEAF8_Port-Channel2
    no shutdown
-   switchport trunk allowed vlan none
+   switchport trunk allowed vlan 10,20,30
    switchport mode trunk
    switchport
    mlag 5
@@ -427,7 +439,7 @@ service routing protocols model multi-agent
 | VRF | Routing Enabled |
 | --- | --------------- |
 | default | False |
-| default | false |
+| default | False |
 
 ### Static Routes
 

@@ -203,7 +203,7 @@ port_channel_interfaces:
     enabled: true
     mode: trunk
     trunk:
-      allowed_vlan: none
+      allowed_vlan: 10,20,30
 - name: Port-Channel4
   description: L2_SITE1_IDF2_Port-Channel2
   shutdown: false
@@ -212,7 +212,7 @@ port_channel_interfaces:
     enabled: true
     mode: trunk
     trunk:
-      allowed_vlan: none
+      allowed_vlan: 10,20,30
 - name: Port-Channel7
   description: L2_SITE1_IDF3_Port-Channel2
   shutdown: false
@@ -221,7 +221,21 @@ port_channel_interfaces:
     enabled: true
     mode: trunk
     trunk:
-      allowed_vlan: none
+      allowed_vlan: 10,20,30
+prefix_lists:
+- name: PL-MLAG-PEER-VRFS
+  sequence_numbers:
+  - sequence: 10
+    action: permit 10.1.253.0/31
+route_maps:
+- name: RM-CONN-2-BGP-VRFS
+  sequence_numbers:
+  - sequence: 10
+    type: deny
+    match:
+    - ip address prefix-list PL-MLAG-PEER-VRFS
+  - sequence: 20
+    type: permit
 service_routing_protocols_model: multi-agent
 spanning_tree:
   mode: mstp
@@ -241,6 +255,43 @@ vlan_interfaces:
   ip_address: 192.168.100.0/31
   mtu: 1500
   no_autostate: true
+- name: Vlan10
+  description: DATA
+  shutdown: false
+  ip_address_virtual: 10.1.10.1/24
+  metadata:
+    tenants:
+    - SITE1_CAMPUS
+    tags:
+    - data
+- name: Vlan20
+  description: VOICE
+  shutdown: false
+  ip_address_virtual: 10.1.20.1/24
+  metadata:
+    tenants:
+    - SITE1_CAMPUS
+    tags:
+    - voice
+- name: Vlan30
+  description: GUEST
+  shutdown: false
+  ip_address_virtual: 10.1.30.1/24
+  metadata:
+    tenants:
+    - SITE1_CAMPUS
+    tags:
+    - guest
+- name: Vlan4093
+  description: MLAG_L3_VRF_default
+  shutdown: false
+  vrf: default
+  ip_address: 10.1.253.0/31
+  mtu: 1500
+  metadata:
+    tenants:
+    - SITE1_CAMPUS
+    type: underlay_peering
 vlan_internal_order:
   allocation: ascending
   range:
@@ -254,6 +305,28 @@ vlans:
   metadata:
     tenants:
     - system
+- id: 10
+  name: DATA
+  metadata:
+    tenants:
+    - SITE1_CAMPUS
+- id: 20
+  name: VOICE
+  metadata:
+    tenants:
+    - SITE1_CAMPUS
+- id: 30
+  name: GUEST
+  metadata:
+    tenants:
+    - SITE1_CAMPUS
+- id: 4093
+  name: MLAG_L3_VRF_default
+  trunk_groups:
+  - MLAG
+  metadata:
+    tenants:
+    - SITE1_CAMPUS
 vrfs:
 - name: default
   ip_routing: false

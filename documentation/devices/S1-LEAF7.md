@@ -18,6 +18,9 @@
 - [Internal VLAN Allocation Policy](#internal-vlan-allocation-policy)
   - [Internal VLAN Allocation Policy Summary](#internal-vlan-allocation-policy-summary)
   - [Internal VLAN Allocation Policy Device Configuration](#internal-vlan-allocation-policy-device-configuration)
+- [VLANs](#vlans)
+  - [VLANs Summary](#vlans-summary)
+  - [VLANs Device Configuration](#vlans-device-configuration)
 - [Interfaces](#interfaces)
   - [Ethernet Interfaces](#ethernet-interfaces)
   - [Port-Channel Interfaces](#port-channel-interfaces)
@@ -85,10 +88,10 @@ ip name-server vrf default 8.8.8.8
 
 NTP servers VRF: default
 
-| Server | Preferred | Burst | iBurst | Version | Min Poll | Max Poll | Local-interface | Key |
-| ------ | --------- | ----- | ------ | ------- | -------- | -------- | --------------- | --- |
-| pool.ntp.org | - | - | - | - | - | - | - | - |
-| time.google.com | True | - | - | - | - | - | - | - |
+| Server | Preferred | Burst | iBurst | Version | Min Poll | Max Poll | Local-interface | Source Address | Key |
+| ------ | --------- | ----- | ------ | ------- | -------- | -------- | --------------- | -------------- | --- |
+| pool.ntp.org | - | - | - | - | - | - | - | - | - |
+| time.google.com | True | - | - | - | - | - | - | - | - |
 
 #### NTP Device Configuration
 
@@ -215,6 +218,30 @@ spanning-tree mst 0 priority 16384
 vlan internal order ascending range 1006 1199
 ```
 
+## VLANs
+
+### VLANs Summary
+
+| VLAN ID | Name | Trunk Groups |
+| ------- | ---- | ------------ |
+| 10 | DATA | - |
+| 20 | VOICE | - |
+| 30 | GUEST | - |
+
+### VLANs Device Configuration
+
+```eos
+!
+vlan 10
+   name DATA
+!
+vlan 20
+   name VOICE
+!
+vlan 30
+   name GUEST
+```
+
 ## Interfaces
 
 ### Ethernet Interfaces
@@ -225,8 +252,8 @@ vlan internal order ascending range 1006 1199
 
 | Interface | Description | Mode | VLANs | Native VLAN | Trunk Group | Channel-Group |
 | --------- | ----------- | ---- | ----- | ----------- | ----------- | ------------- |
-| Ethernet2 | L2_S1-LEAF5_Ethernet4 | *trunk | *none | *- | *- | 2 |
-| Ethernet3 | L2_S1-LEAF6_Ethernet4 | *trunk | *none | *- | *- | 2 |
+| Ethernet2 | L2_S1-LEAF5_Ethernet4 | *trunk | *10,20,30 | *- | *- | 2 |
+| Ethernet3 | L2_S1-LEAF6_Ethernet4 | *trunk | *10,20,30 | *- | *- | 2 |
 
 *Inherited from Port-Channel Interface
 
@@ -253,7 +280,7 @@ interface Ethernet3
 
 | Interface | Description | Mode | VLANs | Native VLAN | Trunk Group | LACP Fallback Timeout | LACP Fallback Mode | MLAG ID | EVPN ESI |
 | --------- | ----------- | ---- | ----- | ----------- | ----------- | --------------------- | ------------------ | ------- | -------- |
-| Port-Channel2 | L2_SITE1_IDF3_Port-Channel4 | trunk | none | - | - | - | - | - | - |
+| Port-Channel2 | L2_SITE1_IDF3_Port-Channel4 | trunk | 10,20,30 | - | - | - | - | - | - |
 
 #### Port-Channel Interfaces Device Configuration
 
@@ -262,7 +289,7 @@ interface Ethernet3
 interface Port-Channel2
    description L2_SITE1_IDF3_Port-Channel4
    no shutdown
-   switchport trunk allowed vlan none
+   switchport trunk allowed vlan 10,20,30
    switchport mode trunk
    switchport
 ```
@@ -298,7 +325,7 @@ service routing protocols model multi-agent
 | VRF | Routing Enabled |
 | --- | --------------- |
 | default | False |
-| default | false |
+| default | False |
 
 ### Static Routes
 
