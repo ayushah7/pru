@@ -37,6 +37,9 @@
   - [Static Routes](#static-routes)
 - [Multicast](#multicast)
   - [IP IGMP Snooping](#ip-igmp-snooping)
+- [Filters](#filters)
+  - [Prefix-lists](#prefix-lists)
+  - [Route-maps](#route-maps)
 - [VRF Instances](#vrf-instances)
   - [VRF Instances Summary](#vrf-instances-summary)
   - [VRF Instances Device Configuration](#vrf-instances-device-configuration)
@@ -94,10 +97,10 @@ ip name-server vrf default 8.8.8.8
 
 NTP servers VRF: default
 
-| Server | Preferred | Burst | iBurst | Version | Min Poll | Max Poll | Local-interface | Key |
-| ------ | --------- | ----- | ------ | ------- | -------- | -------- | --------------- | --- |
-| pool.ntp.org | - | - | - | - | - | - | - | - |
-| time.google.com | True | - | - | - | - | - | - | - |
+| Server | Preferred | Burst | iBurst | Version | Min Poll | Max Poll | Local-interface | Source Address | Key |
+| ------ | --------- | ----- | ------ | ------- | -------- | -------- | --------------- | -------------- | --- |
+| pool.ntp.org | - | - | - | - | - | - | - | - | - |
+| time.google.com | True | - | - | - | - | - | - | - | - |
 
 #### NTP Device Configuration
 
@@ -258,11 +261,28 @@ vlan internal order ascending range 1006 1199
 
 | VLAN ID | Name | Trunk Groups |
 | ------- | ---- | ------------ |
+| 10 | DATA | - |
+| 20 | VOICE | - |
+| 30 | GUEST | - |
+| 4093 | MLAG_L3_VRF_default | MLAG |
 | 4094 | MLAG | MLAG |
 
 ### VLANs Device Configuration
 
 ```eos
+!
+vlan 10
+   name DATA
+!
+vlan 20
+   name VOICE
+!
+vlan 30
+   name GUEST
+!
+vlan 4093
+   name MLAG_L3_VRF_default
+   trunk group MLAG
 !
 vlan 4094
    name MLAG
@@ -280,13 +300,13 @@ vlan 4094
 | Interface | Description | Mode | VLANs | Native VLAN | Trunk Group | Channel-Group |
 | --------- | ----------- | ---- | ----- | ----------- | ----------- | ------------- |
 | Ethernet1 | MLAG_S1-SPLINE2_Ethernet1 | *trunk | *- | *- | *MLAG | 1 |
-| Ethernet2 | L2_S1-LEAF1_Ethernet2 | *trunk | *none | *- | *- | 2 |
-| Ethernet3 | L2_S1-LEAF2_Ethernet2 | *trunk | *none | *- | *- | 2 |
-| Ethernet4 | L2_S1-LEAF3_Ethernet2 | *trunk | *none | *- | *- | 4 |
-| Ethernet5 | L2_S1-LEAF4_Ethernet2 | *trunk | *none | *- | *- | 4 |
+| Ethernet2 | L2_S1-LEAF1_Ethernet2 | *trunk | *10,20,30 | *- | *- | 2 |
+| Ethernet3 | L2_S1-LEAF2_Ethernet2 | *trunk | *10,20,30 | *- | *- | 2 |
+| Ethernet4 | L2_S1-LEAF3_Ethernet2 | *trunk | *10,20,30 | *- | *- | 4 |
+| Ethernet5 | L2_S1-LEAF4_Ethernet2 | *trunk | *10,20,30 | *- | *- | 4 |
 | Ethernet6 | MLAG_S1-SPLINE2_Ethernet6 | *trunk | *- | *- | *MLAG | 1 |
-| Ethernet7 | L2_S1-LEAF5_Ethernet2 | *trunk | *none | *- | *- | 7 |
-| Ethernet8 | L2_S1-LEAF6_Ethernet2 | *trunk | *none | *- | *- | 7 |
+| Ethernet7 | L2_S1-LEAF5_Ethernet2 | *trunk | *10,20,30 | *- | *- | 7 |
+| Ethernet8 | L2_S1-LEAF6_Ethernet2 | *trunk | *10,20,30 | *- | *- | 7 |
 
 *Inherited from Port-Channel Interface
 
@@ -365,9 +385,9 @@ interface Ethernet11
 | Interface | Description | Mode | VLANs | Native VLAN | Trunk Group | LACP Fallback Timeout | LACP Fallback Mode | MLAG ID | EVPN ESI |
 | --------- | ----------- | ---- | ----- | ----------- | ----------- | --------------------- | ------------------ | ------- | -------- |
 | Port-Channel1 | MLAG_S1-SPLINE2_Port-Channel1 | trunk | - | - | MLAG | - | - | - | - |
-| Port-Channel2 | L2_SITE1_IDF1_Port-Channel2 | trunk | none | - | - | - | - | 2 | - |
-| Port-Channel4 | L2_SITE1_IDF2_Port-Channel2 | trunk | none | - | - | - | - | 4 | - |
-| Port-Channel7 | L2_SITE1_IDF3_Port-Channel2 | trunk | none | - | - | - | - | 7 | - |
+| Port-Channel2 | L2_SITE1_IDF1_Port-Channel2 | trunk | 10,20,30 | - | - | - | - | 2 | - |
+| Port-Channel4 | L2_SITE1_IDF2_Port-Channel2 | trunk | 10,20,30 | - | - | - | - | 4 | - |
+| Port-Channel7 | L2_SITE1_IDF3_Port-Channel2 | trunk | 10,20,30 | - | - | - | - | 7 | - |
 
 #### Port-Channel Interfaces Device Configuration
 
@@ -383,7 +403,7 @@ interface Port-Channel1
 interface Port-Channel2
    description L2_SITE1_IDF1_Port-Channel2
    no shutdown
-   switchport trunk allowed vlan none
+   switchport trunk allowed vlan 10,20,30
    switchport mode trunk
    switchport
    mlag 2
@@ -391,7 +411,7 @@ interface Port-Channel2
 interface Port-Channel4
    description L2_SITE1_IDF2_Port-Channel2
    no shutdown
-   switchport trunk allowed vlan none
+   switchport trunk allowed vlan 10,20,30
    switchport mode trunk
    switchport
    mlag 4
@@ -399,7 +419,7 @@ interface Port-Channel4
 interface Port-Channel7
    description L2_SITE1_IDF3_Port-Channel2
    no shutdown
-   switchport trunk allowed vlan none
+   switchport trunk allowed vlan 10,20,30
    switchport mode trunk
    switchport
    mlag 7
@@ -437,17 +457,47 @@ interface Loopback0
 
 | Interface | Description | VRF | MTU | Shutdown |
 | --------- | ----------- | --- | --- | -------- |
+| Vlan10 | DATA | default | - | False |
+| Vlan20 | VOICE | default | - | False |
+| Vlan30 | GUEST | default | - | False |
+| Vlan4093 | MLAG_L3_VRF_default | default | 1500 | False |
 | Vlan4094 | MLAG | default | 1500 | False |
 
 ##### IPv4
 
 | Interface | VRF | IP Address | IP Address Virtual | IP Router Virtual Address | ACL In | ACL Out |
 | --------- | --- | ---------- | ------------------ | ------------------------- | ------ | ------- |
+| Vlan10 | default | - | 10.1.10.1/24 | - | - | - |
+| Vlan20 | default | - | 10.1.20.1/24 | - | - | - |
+| Vlan30 | default | - | 10.1.30.1/24 | - | - | - |
+| Vlan4093 | default | 10.1.253.0/31 | - | - | - | - |
 | Vlan4094 | default | 192.168.100.0/31 | - | - | - | - |
 
 #### VLAN Interfaces Device Configuration
 
 ```eos
+!
+interface Vlan10
+   description DATA
+   no shutdown
+   ip address virtual 10.1.10.1/24
+!
+interface Vlan20
+   description VOICE
+   no shutdown
+   ip address virtual 10.1.20.1/24
+!
+interface Vlan30
+   description GUEST
+   no shutdown
+   ip address virtual 10.1.30.1/24
+!
+interface Vlan4093
+   description MLAG_L3_VRF_default
+   no shutdown
+   mtu 1500
+   vrf default
+   ip address 10.1.253.0/31
 !
 interface Vlan4094
    description MLAG
@@ -503,7 +553,7 @@ ip routing
 | VRF | Routing Enabled |
 | --- | --------------- |
 | default | False |
-| default | false |
+| default | False |
 
 ### Static Routes
 
@@ -535,6 +585,47 @@ ip route 0.0.0.0/0 192.168.0.1
 ```eos
 !
 no ip igmp snooping
+```
+
+## Filters
+
+### Prefix-lists
+
+#### Prefix-lists Summary
+
+##### PL-MLAG-PEER-VRFS
+
+| Sequence | Action |
+| -------- | ------ |
+| 10 | permit 10.1.253.0/31 |
+
+#### Prefix-lists Device Configuration
+
+```eos
+!
+ip prefix-list PL-MLAG-PEER-VRFS
+   seq 10 permit 10.1.253.0/31
+```
+
+### Route-maps
+
+#### Route-maps Summary
+
+##### RM-CONN-2-BGP-VRFS
+
+| Sequence | Type | Match | Set | Sub-Route-Map | Continue |
+| -------- | ---- | ----- | --- | ------------- | -------- |
+| 10 | deny | ip address prefix-list PL-MLAG-PEER-VRFS | - | - | - |
+| 20 | permit | - | - | - | - |
+
+#### Route-maps Device Configuration
+
+```eos
+!
+route-map RM-CONN-2-BGP-VRFS deny 10
+   match ip address prefix-list PL-MLAG-PEER-VRFS
+!
+route-map RM-CONN-2-BGP-VRFS permit 20
 ```
 
 ## VRF Instances
