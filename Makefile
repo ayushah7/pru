@@ -9,3 +9,9 @@ deploy-site-1:
 
 deploy-site-2:
 	ansible-playbook playbooks/deploy_cvp.yml --limit SITE2_FABRIC
+
+anta-site-1:
+	ansible-playbook playbooks/anta.yml --limit SITE1_FABRIC
+
+anta-site-2:
+	ansible-playbook playbooks/anta.yml --limit SITE2_FABRIC

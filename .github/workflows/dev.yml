@@ -52,6 +52,14 @@ jobs:
         run: make build-site-1
         if: steps.filter-site1.outputs.workflows == 'true'
 
+      - name: Verify ANTA catalogs for site 1
+        run: ls anta/avd_catalogs/S1-*.json
+        if: steps.filter-site1.outputs.workflows == 'true'
+
       - name: Test configuration for site 2
         run: make build-site-2
+        if: steps.filter-site2.outputs.workflows == 'true'
+
+      - name: Verify ANTA catalogs for site 2
+        run: ls anta/avd_catalogs/S2-*.json
         if: steps.filter-site2.outputs.workflows == 'true'

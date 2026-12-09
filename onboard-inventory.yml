@@ -1,0 +1,52 @@
+---
+all:
+  children:
+    DUAL_CAMPUS:
+      vars:
+        ansible_user: cvpadmin
+        ansible_password: cvp123!
+      children:
+        SITE1_FABRIC:
+          hosts:
+            S1-SPLINE1:
+              ansible_host: 192.168.0.10
+            S1-SPLINE2:
+              ansible_host: 192.168.0.11
+            S1-LEAF1:
+              ansible_host: 192.168.0.12
+            S1-LEAF2:
+              ansible_host: 192.168.0.13
+            S1-LEAF3:
+              ansible_host: 192.168.0.14
+            S1-LEAF4:
+              ansible_host: 192.168.0.15
+            S1-LEAF5:
+              ansible_host: 192.168.0.16
+            S1-LEAF6:
+              ansible_host: 192.168.0.17
+            S1-LEAF7:
+              ansible_host: 192.168.0.18
+            S1-LEAF8:
+              ansible_host: 192.168.0.19
+        SITE2_FABRIC:
+          hosts:
+            S2-SPLINE1:
+              ansible_host: 192.168.0.20
+            S2-SPLINE2:
+              ansible_host: 192.168.0.21
+            S2-LEAF1:
+              ansible_host: 192.168.0.22
+            S2-LEAF2:
+              ansible_host: 192.168.0.23
+            S2-LEAF3:
+              ansible_host: 192.168.0.24
+            S2-LEAF4:
+              ansible_host: 192.168.0.25
+            S2-LEAF5:
+              ansible_host: 192.168.0.26
+            S2-LEAF6:
+              ansible_host: 192.168.0.27
+            S2-LEAF7:
+              ansible_host: 192.168.0.28
+            S2-LEAF8:
+              ansible_host: 192.168.0.29

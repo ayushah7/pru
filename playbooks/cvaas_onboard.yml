@@ -1,0 +1,44 @@
+---
+- name: Onboard devices to CVaaS
+  hosts: DUAL_CAMPUS
+  gather_facts: false
+  vars:
+    terminattr_vrf: default
+    cvaas_token: "{{ lookup('file', playbook_dir ~ '/cvaas-token.tok') }}"
+  tasks:
+    - name: Copy CVaaS token and configure dual-stream TerminAttr
+      ansible.builtin.uri:
+        url: "https://{{ ansible_user }}:{{ ansible_password }}@{{ hostvars[inventory_hostname].ansible_host }}/command-api"
+        method: POST
+        headers:
+          Accept: "application/json"
+        validate_certs: no
+        return_content: yes
+        force_basic_auth: true
+        body:
+          jsonrpc: "2.0"
+          method: "runCmds"
+          params:
+            version: 1
+            cmds:
+              - "enable"
+              - cmd: "copy terminal: file:/tmp/cvaas-token"
+                input: "{{ cvaas_token }}"
+              - "configure"
+              - "daemon TerminAttr"
+              - "shutdown"
+              - "exec /usr/bin/TerminAttr -cvopt onprem.addr=192.168.0.5:9910 -cvopt onprem.auth=token,/tmp/token -cvopt onprem.vrf={{ terminattr_vrf }} -cvopt cvaas.addr=apiserver.cv-prod-us-4.arista.io:443 -cvopt cvaas.auth=token-secure,/tmp/cvaas-token -cvopt cvaas.vrf={{ terminattr_vrf }} -smashexcludes=ale,flexCounter,hardware,kni,pulse,strata -ingestexclude=/Sysdb/cell/1/agent,/Sysdb/cell/2/agent -taillogs"
+              - "no shutdown"
+            format: json
+            timestamps: false
+            autoComplete: false
+            expandAliases: false
+            stopOnError: false
+            streaming: false
+            includeErrorDetail: false
+          id: EapiExplorer-1
+        body_format: json
+      register: cv_onboarding_result
+      until: cv_onboarding_result.status == 200
+      retries: 10
+      delay: 2

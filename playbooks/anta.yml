@@ -1,5 +1,5 @@
 ---
-- na1me: Run ANTA on Site 1
+- name: Run ANTA on Site 1
   hosts: SITE1_FABRIC
   connection: local
   gather_facts: false

@@ -55,3 +55,11 @@ jobs:
       - name: Build and deploy site 2
         run: make build-site-2 deploy-site-2
         if: steps.filter-site2.outputs.workflows == 'true'
+
+      - name: Validate site 1 with ANTA
+        run: make anta-site-1
+        if: steps.filter-site1.outputs.workflows == 'true'
+
+      - name: Validate site 2 with ANTA
+        run: make anta-site-2
+        if: steps.filter-site2.outputs.workflows == 'true'
